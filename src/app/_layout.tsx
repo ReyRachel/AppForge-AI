@@ -2,11 +2,11 @@ import "../global.css";
 import "@/utils/fetch-polyfill";
 import ThemeProvider from "@/components/ui/ThemeProvider";
 import { Stack } from "expo-router";
+import { Image, View, Platform } from "react-native";
 import { NativeStackNavigationOptions } from "@react-navigation/native-stack";
 
 export { ErrorBoundary } from "expo-router";
 
-// These are the default stack options for iOS, they disable on other platforms.
 const DEFAULT_STACK_HEADER: NativeStackNavigationOptions =
   process.env.EXPO_OS !== "ios"
     ? {}
@@ -23,7 +23,20 @@ export default function Layout() {
         <Stack.Screen
           name="index"
           options={{
-            title: "Expo Chat",
+            headerTitle: () => (
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                }}
+              >
+                <Image
+                  source={{ uri: "/kiweX.png" }}
+                  style={{ width: 100, height: 100 }}
+                  resizeMode="contain"
+                />
+              </View>
+            ),
           }}
         />
       </Stack>

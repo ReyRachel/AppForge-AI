@@ -4,7 +4,9 @@
     "userInterfaceStyle": "automatic",
     "orientation": "default",
     "web": {
-      "output": "server"
+      "output": "server",
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
     },
     "experiments": {
       "reactServerFunctions": true

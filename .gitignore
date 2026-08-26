@@ -36,3 +36,10 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
+
+# Local secrets and generated files
+.env
+.env.*
+!.env.example
+.expo/
+.DS_Store

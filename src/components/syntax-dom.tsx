@@ -1,8 +1,5 @@
-"use dom";
-
-import { useEffect, useRef } from "react";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
+import { ScrollView, Text, StyleSheet } from "react-native";
+import * as AC from "@bacons/apple-colors";
 
 export default function SyntaxDom({
   language,
@@ -10,28 +7,36 @@ export default function SyntaxDom({
 }: {
   language?: string;
   code?: string;
-  dom?: import("expo/dom").DOMProps;
+  dom?: any;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      containerRef.current.scrollTop = containerRef.current.scrollHeight;
-    }
-  }, [code]); // Scroll whenever code changes
+  if (!code) return null;
 
   return (
-    <div ref={containerRef} style={{ overflowY: "auto", maxHeight: "100%" }}>
-      <SyntaxHighlighter
-        language={language || "tsx"}
-        style={vscDarkPlus}
-        customStyle={{
-          borderRadius: "0.5rem",
-          padding: "1rem",
-        }}
-      >
-        {code}
-      </SyntaxHighlighter>
-    </div>
+    <ScrollView
+      style={styles.container}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+    >
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Text style={styles.code} selectable>
+          {code}
+        </Text>
+      </ScrollView>
+    </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: "#1E1E1E",
+    borderRadius: 12,
+    padding: 16,
+    maxHeight: 400,
+  },
+  code: {
+    fontFamily: "monospace",
+    fontSize: 14,
+    color: "#D4D4D4",
+    lineHeight: 20,
+  },
+});
